@@ -69,7 +69,7 @@ jobs:
             else
               echo "Verifying keystore password..."
               WORKING_PASS=""
-              for PASS in "$INPUT_STORE_PASSWORD" "123456" "AapkaPassword123" "android"; do
+              for PASS in "$INPUT_STORE_PASSWORD" "odin 123" "odin123" "123456" "AapkaPassword123" "android"; do
                 if [ -n "$PASS" ]; then
                   if keytool -list -keystore "${{ github.workspace }}/release.jks" -storepass "$PASS" >/dev/null 2>&1; then
                     WORKING_PASS="$PASS"
