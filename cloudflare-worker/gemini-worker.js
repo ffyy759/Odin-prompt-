@@ -20,7 +20,7 @@ const TIER_A_MODEL = "gemini-3.6-flash";
 const TIER_B_MODEL = "gemini-3.1-flash-lite";
 
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models";
-const FIREBASE_API_KEY_FALLBACK = "AIzaSyAazD1biot1SGr6xuSurb5tQH7N5jC_D38";
+const FIREBASE_API_KEY_FALLBACK = "YOUR_API_KEY_HERE";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

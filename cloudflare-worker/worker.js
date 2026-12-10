@@ -13,7 +13,7 @@
 
 const IMAGEKIT_PUBLIC_KEY = "public_ft+XctRWutm7sS3e1qylDnT3QqY=";
 const IMAGEKIT_UPLOAD_ENDPOINT = "https://upload.imagekit.io/api/v1/files/upload";
-const FIREBASE_API_KEY_FALLBACK = "AIzaSyAazD1biot1SGr6xuSurb5tQH7N5jC_D38";
+const FIREBASE_API_KEY_FALLBACK = "YOUR_API_KEY_HERE";
 const FIREBASE_PROJECT_ID_FALLBACK = "turbo-b5df0";
 
 const corsHeaders = {
