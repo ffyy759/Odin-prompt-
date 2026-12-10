@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Check if user is logged in via Firebase Authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper: Check if user has admin role in the users collection
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Users Collection:
+    // - Only readable by the user themselves (request.auth.uid == userId) or by an admin.
+    // - On document creation: regular users can only initialize with role = 'user' (never 'admin').
+    // - On update: regular users CANNOT modify the 'role' field under any circumstances.
+    // - Only admins (or trusted backend via Firebase Admin SDK) can assign or modify roles.
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow create: if isAuthenticated() && (
+        (request.auth.uid == userId && (!('role' in request.resource.data) || request.resource.data.role == 'user')) ||
+        isAdmin()
+      );
+      allow update: if isAuthenticated() && (
+        (request.auth.uid == userId && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])) ||
+        isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Prompts Collection:
+    // - Public read access remains completely open for all app users (authenticated or anonymous).
+    // - Create, update, and delete operations strictly require the requester's role to be "admin",
+    //   verified server-side via Firestore rule check against /users/$(request.auth.uid).
+    match /prompts/{promptId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
+
+

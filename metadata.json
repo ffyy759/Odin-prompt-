@@ -1,0 +1,6 @@
+{
+  "name": "Odin Prompt",
+  "description": "AI prompt discovery & reverse-engineering app with curated prompts, daily unlock timers, image-to-prompt AI, and subscription tier.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "prompts": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.role === 'admin' || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+    },
+    "admins": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
